@@ -1,0 +1,131 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 9;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_0000027cb426ca00 .scope module, "tb_fetch" "tb_fetch" 2 3;
+ .timescale -9 -9;
+v0000027cb426eb40_0 .var "clk", 0 0;
+v0000027cb426ebe0_0 .var "halt", 0 0;
+v0000027cb4375a80_0 .net "instr", 15 0, L_0000027cb432b830;  1 drivers
+v0000027cb4375440_0 .var "jump", 0 0;
+v0000027cb4375120_0 .var "jump_addr", 7 0;
+v0000027cb4375ee0_0 .net "pc_addr", 7 0, v0000027cb42f27e0_0;  1 drivers
+v0000027cb4375bc0_0 .var "reset", 0 0;
+S_0000027cb4316960 .scope module, "u_imem" "imem" 2 21, 3 3 0, S_0000027cb426ca00;
+ .timescale 0 0;
+    .port_info 0 /INPUT 8 "addr";
+    .port_info 1 /OUTPUT 16 "instr";
+L_0000027cb432b830 .functor BUFZ 16, L_0000027cb4375f80, C4<0000000000000000>, C4<0000000000000000>, C4<0000000000000000>;
+v0000027cb42f2b50_0 .net *"_ivl_0", 15 0, L_0000027cb4375f80;  1 drivers
+v0000027cb4316af0_0 .net *"_ivl_2", 9 0, L_0000027cb4375080;  1 drivers
+L_0000027cb4376448 .functor BUFT 1, C4<00>, C4<0>, C4<0>, C4<0>;
+v0000027cb4324790_0 .net *"_ivl_5", 1 0, L_0000027cb4376448;  1 drivers
+v0000027cb4324830_0 .net "addr", 7 0, v0000027cb42f27e0_0;  alias, 1 drivers
+v0000027cb42f2510_0 .net "instr", 15 0, L_0000027cb432b830;  alias, 1 drivers
+v0000027cb42f25b0 .array "mem", 255 0, 15 0;
+L_0000027cb4375f80 .array/port v0000027cb42f25b0, L_0000027cb4375080;
+L_0000027cb4375080 .concat [ 8 2 0 0], v0000027cb42f27e0_0, L_0000027cb4376448;
+S_0000027cb42f2650 .scope module, "u_pc" "pc" 2 12, 4 2 0, S_0000027cb426ca00;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "reset";
+    .port_info 2 /INPUT 1 "jump";
+    .port_info 3 /INPUT 8 "jump_addr";
+    .port_info 4 /INPUT 1 "halt";
+    .port_info 5 /OUTPUT 8 "addr";
+v0000027cb42f27e0_0 .var "addr", 7 0;
+v0000027cb42f2880_0 .net "clk", 0 0, v0000027cb426eb40_0;  1 drivers
+v0000027cb426e8c0_0 .net "halt", 0 0, v0000027cb426ebe0_0;  1 drivers
+v0000027cb426e960_0 .net "jump", 0 0, v0000027cb4375440_0;  1 drivers
+v0000027cb426ea00_0 .net "jump_addr", 7 0, v0000027cb4375120_0;  1 drivers
+v0000027cb426eaa0_0 .net "reset", 0 0, v0000027cb4375bc0_0;  1 drivers
+E_0000027cb4315da0 .event posedge, v0000027cb42f2880_0;
+    .scope S_0000027cb42f2650;
+T_0 ;
+    %wait E_0000027cb4315da0;
+    %load/vec4 v0000027cb426eaa0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_0.0, 8;
+    %pushi/vec4 0, 0, 8;
+    %assign/vec4 v0000027cb42f27e0_0, 0;
+    %jmp T_0.1;
+T_0.0 ;
+    %load/vec4 v0000027cb426e8c0_0;
+    %nor/r;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_0.2, 8;
+    %load/vec4 v0000027cb426e960_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_0.4, 8;
+    %load/vec4 v0000027cb426ea00_0;
+    %assign/vec4 v0000027cb42f27e0_0, 0;
+    %jmp T_0.5;
+T_0.4 ;
+    %load/vec4 v0000027cb42f27e0_0;
+    %addi 1, 0, 8;
+    %assign/vec4 v0000027cb42f27e0_0, 0;
+T_0.5 ;
+T_0.2 ;
+T_0.1 ;
+    %jmp T_0;
+    .thread T_0;
+    .scope S_0000027cb4316960;
+T_1 ;
+    %vpi_call 3 10 "$readmemh", "prog.hex", v0000027cb42f25b0 {0 0 0};
+    %end;
+    .thread T_1;
+    .scope S_0000027cb426ca00;
+T_2 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000027cb426eb40_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000027cb4375bc0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000027cb4375440_0, 0, 1;
+    %pushi/vec4 0, 0, 8;
+    %store/vec4 v0000027cb4375120_0, 0, 8;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000027cb426ebe0_0, 0, 1;
+    %end;
+    .thread T_2;
+    .scope S_0000027cb426ca00;
+T_3 ;
+    %delay 5, 0;
+    %load/vec4 v0000027cb426eb40_0;
+    %inv;
+    %store/vec4 v0000027cb426eb40_0, 0, 1;
+    %jmp T_3;
+    .thread T_3;
+    .scope S_0000027cb426ca00;
+T_4 ;
+    %vpi_call 2 29 "$dumpfile", "build/fetch.vcd" {0 0 0};
+    %vpi_call 2 30 "$dumpvars", 32'sb00000000000000000000000000000000, S_0000027cb426ca00 {0 0 0};
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000027cb4375bc0_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000027cb4375bc0_0, 0, 1;
+    %delay 80, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000027cb426ebe0_0, 0, 1;
+    %delay 10, 0;
+    %vpi_call 2 35 "$finish" {0 0 0};
+    %end;
+    .thread T_4;
+    .scope S_0000027cb426ca00;
+T_5 ;
+    %vpi_call 2 39 "$monitor", "t=%0t pc=%0d instr=%h", $time, v0000027cb4375ee0_0, v0000027cb4375a80_0 {0 0 0};
+    %end;
+    .thread T_5;
+# The file index is used to find the file name in the following table.
+:file_names 5;
+    "N/A";
+    "<interactive>";
+    "tb_fetch.v";
+    "imem.v";
+    "pc.v";

@@ -1,0 +1,43 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 9;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_000001e004012510 .scope module, "tb_before_rom" "tb_before_rom" 2 2;
+ .timescale -9 -9;
+L_000001e004012cc0 .functor BUFZ 16, L_000001e0040127e0, C4<0000000000000000>, C4<0000000000000000>, C4<0000000000000000>;
+v000001e00410cd10_0 .net *"_ivl_0", 15 0, L_000001e0040127e0;  1 drivers
+v000001e00410c3e0_0 .net *"_ivl_2", 9 0, L_000001e004012880;  1 drivers
+L_000001e004088638 .functor BUFT 1, C4<00>, C4<0>, C4<0>, C4<0>;
+v000001e00410c480_0 .net *"_ivl_5", 1 0, L_000001e004088638;  1 drivers
+v000001e00410c520_0 .var "addr", 7 0;
+v000001e0040126a0_0 .net "instr", 15 0, L_000001e004012cc0;  1 drivers
+v000001e004012740 .array "mem", 255 0, 15 0;
+L_000001e0040127e0 .array/port v000001e004012740, L_000001e004012880;
+L_000001e004012880 .concat [ 8 2 0 0], v000001e00410c520_0, L_000001e004088638;
+    .scope S_000001e004012510;
+T_0 ;
+    %vpi_call 2 6 "$readmemh", "prog_jmp.hex", v000001e004012740 {0 0 0};
+    %end;
+    .thread T_0;
+    .scope S_000001e004012510;
+T_1 ;
+    %pushi/vec4 0, 0, 8;
+    %store/vec4 v000001e00410c520_0, 0, 8;
+    %delay 10, 0;
+    %pushi/vec4 200, 0, 8;
+    %store/vec4 v000001e00410c520_0, 0, 8;
+    %delay 10, 0;
+    %vpi_call 2 11 "$display", "BEFORE: addr=%0d instr=%h (X = illegal opcode)", v000001e00410c520_0, v000001e0040126a0_0 {0 0 0};
+    %vpi_call 2 12 "$finish" {0 0 0};
+    %end;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "build/tb_before_rom.v";

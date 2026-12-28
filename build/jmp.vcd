@@ -1,0 +1,463 @@
+$date
+	Mon Dec 28 23:28:31 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ns
+$end
+$scope module tb_jmp $end
+$var wire 8 ! pc_addr [7:0] $end
+$var wire 16 " instr [15:0] $end
+$var wire 1 # halt $end
+$var wire 8 $ dbg_r2 [7:0] $end
+$var wire 8 % dbg_r1 [7:0] $end
+$var wire 8 & dbg_r0 [7:0] $end
+$var wire 8 ' dbg_mem0 [7:0] $end
+$var reg 1 ( clk $end
+$var reg 1 ) reset $end
+$scope module dut $end
+$var wire 1 ( clk $end
+$var wire 8 * dbg_mem0 [7:0] $end
+$var wire 8 + dbg_r0 [7:0] $end
+$var wire 8 , dbg_r1 [7:0] $end
+$var wire 8 - dbg_r2 [7:0] $end
+$var wire 8 . dmem_addr [7:0] $end
+$var wire 1 # halt $end
+$var wire 1 / jump $end
+$var wire 1 0 mem_we $end
+$var wire 1 1 reg_we $end
+$var wire 1 ) reset $end
+$var wire 8 2 wb_data [7:0] $end
+$var wire 2 3 rs [1:0] $end
+$var wire 8 4 rdata2 [7:0] $end
+$var wire 8 5 rdata1 [7:0] $end
+$var wire 2 6 rd [1:0] $end
+$var wire 8 7 pc_addr [7:0] $end
+$var wire 4 8 opcode [3:0] $end
+$var wire 8 9 mem_rdata [7:0] $end
+$var wire 1 : is_st $end
+$var wire 1 ; is_ldi $end
+$var wire 1 < is_ld $end
+$var wire 1 = is_jmp $end
+$var wire 1 > is_halt $end
+$var wire 1 ? is_add $end
+$var wire 16 @ instr [15:0] $end
+$var wire 8 A imm [7:0] $end
+$var wire 8 B alu_y [7:0] $end
+$var wire 2 C alu_op [1:0] $end
+$var parameter 96 D MEM_FILE $end
+$var parameter 4 E OP_ADD $end
+$var parameter 4 F OP_HALT $end
+$var parameter 4 G OP_JMP $end
+$var parameter 4 H OP_LD $end
+$var parameter 4 I OP_LDI $end
+$var parameter 4 J OP_ST $end
+$scope module u_alu $end
+$var wire 8 K b [7:0] $end
+$var wire 2 L op [1:0] $end
+$var wire 8 M a [7:0] $end
+$var parameter 2 N OP_ADD $end
+$var parameter 2 O OP_PASSA $end
+$var parameter 2 P OP_PASSB $end
+$var reg 8 Q y [7:0] $end
+$upscope $end
+$scope module u_dmem $end
+$var wire 8 R addr [7:0] $end
+$var wire 1 ( clk $end
+$var wire 8 S rdata [7:0] $end
+$var wire 1 0 we $end
+$var wire 8 T wdata [7:0] $end
+$var integer 32 U i [31:0] $end
+$upscope $end
+$scope module u_imem $end
+$var wire 16 V instr [15:0] $end
+$var wire 8 W addr [7:0] $end
+$var parameter 96 X MEM_FILE $end
+$var integer 32 Y i [31:0] $end
+$upscope $end
+$scope module u_pc $end
+$var wire 1 ( clk $end
+$var wire 1 # halt $end
+$var wire 1 / jump $end
+$var wire 8 Z jump_addr [7:0] $end
+$var wire 1 ) reset $end
+$var reg 8 [ addr [7:0] $end
+$upscope $end
+$scope module u_regfile $end
+$var wire 1 ( clk $end
+$var wire 2 \ raddr1 [1:0] $end
+$var wire 2 ] raddr2 [1:0] $end
+$var wire 8 ^ rdata1 [7:0] $end
+$var wire 8 _ rdata2 [7:0] $end
+$var wire 2 ` waddr [1:0] $end
+$var wire 8 a wdata [7:0] $end
+$var wire 1 1 we $end
+$var integer 32 b i [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b11100000111001001101111011001110101111101101010011011010111000000101110011010000110010101111000 X
+b10 P
+b1 O
+b0 N
+b11 J
+b0 I
+b10 H
+b100 G
+b1111 F
+b1 E
+b11100000111001001101111011001110101111101101010011011010111000000101110011010000110010101111000 D
+$end
+#0
+$dumpvars
+b100 b
+bx a
+bx `
+bx _
+bx ^
+bx ]
+bx \
+bx [
+bx Z
+b100000000 Y
+bx W
+bx V
+b100000000 U
+bx T
+bx S
+bx R
+b0 Q
+bx M
+bx0 L
+bx K
+bx0 C
+b0 B
+bx A
+bx @
+x?
+x>
+x=
+x<
+x;
+x:
+bx 9
+bx 8
+bx 7
+bx 6
+bx 5
+bx 4
+bx 3
+bx 2
+x1
+x0
+x/
+bx .
+b0 -
+b0 ,
+b0 +
+b0 *
+1)
+0(
+b0 '
+b0 &
+b0 %
+b0 $
+x#
+bx "
+bx !
+$end
+#5
+11
+b1 B
+b1 Q
+b1 K
+b10 C
+b10 L
+b1 2
+b1 a
+b1 A
+b1 Z
+b0 9
+b0 S
+b0 .
+b0 R
+b0 4
+b0 _
+b0 3
+b0 ]
+b0 5
+b0 M
+b0 T
+b0 ^
+b0 6
+b0 \
+b0 `
+1;
+0?
+0<
+00
+0:
+0/
+0=
+0#
+0>
+b0 8
+b1 "
+b1 @
+b1 V
+b0 !
+b0 7
+b0 W
+b0 [
+1(
+#10
+0(
+0)
+#15
+01
+b100 A
+b100 Z
+0;
+1/
+1=
+b100 8
+b1 5
+b1 M
+b1 T
+b1 ^
+b1 .
+b1 R
+b1 4
+b1 _
+b1 &
+b1 +
+b100000000000100 "
+b100000000000100 @
+b100000000000100 V
+b1 !
+b1 7
+b1 W
+b1 [
+1(
+#20
+0(
+#25
+b111 2
+b111 a
+11
+b111 B
+b111 Q
+b111 K
+b111 A
+b111 Z
+b0 5
+b0 M
+b0 T
+b0 ^
+b1 6
+b1 \
+b1 `
+1;
+0/
+0=
+b0 8
+b10000000111 "
+b10000000111 @
+b10000000111 V
+b100 !
+b100 7
+b100 W
+b100 [
+1(
+#30
+0(
+#35
+b0 2
+b0 a
+b0 B
+b0 Q
+b0 K
+b0 A
+b0 Z
+b10 6
+b10 \
+b10 `
+b0 5
+b0 M
+b0 T
+b0 ^
+b111 %
+b111 ,
+b100000000000 "
+b100000000000 @
+b100000000000 V
+b101 !
+b101 7
+b101 W
+b101 [
+1(
+#40
+0(
+#45
+01
+b0 .
+b0 R
+b0 4
+b0 _
+b10 3
+b10 ]
+b1 5
+b1 M
+b1 T
+b1 ^
+b0 6
+b0 \
+b0 `
+0;
+10
+1:
+b11 8
+b11001000000000 "
+b11001000000000 @
+b11001000000000 V
+b110 !
+b110 7
+b110 W
+b110 [
+1(
+#50
+0(
+#55
+b1 2
+b1 a
+b1 B
+b1 Q
+b1 K
+b1 .
+b1 R
+b1 4
+b1 _
+b0 3
+b0 ]
+00
+0:
+1#
+1>
+b1111 8
+b0 9
+b0 S
+b1 '
+b1 *
+b1111000000000000 "
+b1111000000000000 @
+b1111000000000000 V
+b111 !
+b111 7
+b111 W
+b111 [
+1(
+#60
+0(
+#65
+1(
+#70
+0(
+#75
+1(
+#80
+0(
+#85
+1(
+#90
+0(
+#95
+1(
+#100
+0(
+#105
+1(
+#110
+0(
+#115
+1(
+#120
+0(
+#125
+1(
+#130
+0(
+#135
+1(
+#140
+0(
+#145
+1(
+#150
+0(
+#155
+1(
+#160
+0(
+#165
+1(
+#170
+0(
+#175
+1(
+#180
+0(
+#185
+1(
+#190
+0(
+#195
+1(
+#200
+0(
+#205
+1(
+#210
+0(
+#215
+1(
+#220
+0(
+#225
+1(
+#230
+0(
+#235
+1(
+#240
+0(
+#245
+1(
+#250
+0(
+#255
+1(
+#260
+0(
+#265
+1(
+#270
+0(
+#275
+1(
+#280
+0(
+#285
+1(
+#290
+0(
+#295
+1(
+#300
+0(
+#305
+1(

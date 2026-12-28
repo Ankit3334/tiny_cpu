@@ -1,0 +1,17 @@
+// prog.hex - instruction words for Tiny CPU
+// One 16-bit hex word per line, same order as prog.asm.
+// Address 0 = first line of prog.asm (PC starts at 0).
+// Format per word: opcode(4) | rd(2) | rs(2) | imm(8)
+
+0800
+0001
+0402
+1100
+0403
+1100
+0404
+1100
+0405
+1100
+3200
+F000
