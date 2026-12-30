@@ -23,3 +23,15 @@ $readmemh expects plain hex words. Removing the prefixes fixed ROM loading.
 
 ## Skills demonstrated
 Verilog RTL, control-signal decoding, register file + RAM, testbench writing, wave debugging, Linux CLI
+
+## Architecture Overview
+```mermaid
+graph TD
+    PC[Program Counter] -->|Address| IMEM[Instruction Memory]
+    IMEM -->|Instruction| CPU[Control + Decoder]
+    CPU -->|Read Addr| RF[Register File]
+    CPU -->|ALU Op| ALU[Arithmetic Logic Unit]
+    RF -->|Operand A, B| ALU
+    ALU -->|Result| RF
+    ALU -->|Address/Data| DMEM[Data Memory]
+    CPU -->|Write Enable| DMEM
